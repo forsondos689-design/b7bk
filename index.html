@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لـ سندس 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0d0614 0%, #1a0826 50%, #07020d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: #ffffff;
+        }
+
+        /* Canvas background for falling petals */
+        #petal-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Ambient Glowing Lights */
+        .ambient-light {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 77, 109, 0.22) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            animation: pulse 6s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .light-1 { top: 10%; left: 15%; }
+        .light-2 { bottom: 10%; right: 15%; animation-delay: 3s; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.35); opacity: 0.85; }
+        }
+
+        /* Glassmorphism Card Container */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 117, 143, 0.3);
+            border-radius: 28px;
+            padding: 45px 35px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6),
+                        0 0 40px rgba(255, 77, 109, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7),
+                        0 0 50px rgba(255, 77, 109, 0.28);
+        }
+
+        /* Top Rose Icon */
+        .rose-icon {
+            font-size: 58px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: floatRose 2.8s infinite ease-in-out;
+            filter: drop-shadow(0 0 18px rgba(255, 77, 109, 0.8));
+        }
+
+        @keyframes floatRose {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.1); }
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffe6ea;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #ffb3c1;
+            margin-bottom: 30px;
+            opacity: 0.85;
+        }
+
+        /* Audio Player Card */
+        .audio-wrapper {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 20px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 30px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        audio {
+            width: 100%;
+            outline: none;
+            border-radius: 30px;
+            height: 44px;
+        }
+
+        /* Love Text Styling */
+        .love-text {
+            font-family: 'Amiri', serif;
+            font-size: 34px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3, #ffc2d1, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(255, 77, 109, 0.45);
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            direction: rtl;
+        }
+
+        .emoji {
+            -webkit-text-fill-color: initial;
+            font-size: 36px;
+            display: inline-block;
+            animation: pulseEmoji 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseEmoji {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18) rotate(6deg); }
+        }
+
+        .decorative-line {
+            width: 90px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff4d6d, transparent);
+            margin: 22px auto 0;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <canvas id="petal-canvas"></canvas>
+
+    <div class="card-container">
+        <div class="rose-icon">🌹</div>
+        <div class="title">رسالة خاصة لـ سندس</div>
+        <div class="subtitle">دوسي ع الزرار الي تحت ده ي حبيبي ✨</div>
+
+        <div class="audio-wrapper">
+            <audio controls preload="auto">
+                <source src="https://github.com/forsondos689-design/For-Sondos/releases/download/b7bk/default.wav" type="audio/wav">
+                متصفحك لا يدعم تشغيل هذا الملف الصوتي.
+            </audio>
+        </div>
+
+        <div class="love-text">
+            بحبك يا سندس <span class="emoji">🥹</span>
+        </div>
+        <div class="decorative-line"></div>
+    </div>
+
+    <script>
+        // Falling Petals Canvas Animation
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const petals = [];
+        const petalIcons = ['🌹', '🌸', '✨', '💖', '🌺'];
+        const totalPetals = 40;
+
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 20 + 14;
+                this.speedY = Math.random() * 1.6 + 0.8;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 1.5;
+                this.icon = petalIcons[Math.floor(Math.random() * petalIcons.length)];
+                this.opacity = Math.random() * 0.7 + 0.3;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += Math.sin(this.y * 0.01) * 0.9 + this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height + 30) {
+                    this.reset();
+                    this.y = -20;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.icon, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < totalPetals; i++) {
+            petals.push(new Petal());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
